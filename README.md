@@ -1,68 +1,69 @@
-# Instagram Yorum Botu (Playwright)
+# Instagram Yorum Botu
 
-## Kurulum
+Playwright tabanlı Instagram yorum botu. Belirtilen postlara otomatik, insan gibi yorum yazar.
 
-### 1. Bağımlılıkları yükle
-```bash
-pip install -r requirements.txt
-playwright install chromium
+## Gereksinimler
+
+- [Python 3.10+](https://www.python.org/downloads/) — kurulumda **"Add Python to PATH"** seçeneğini işaretle
+- Google Chrome (genellikle zaten yüklü)
+
+## Kurulum (tek seferlik)
+
+1. Bu repoyu indir veya klonla
+2. `setup.bat` dosyasına çift tıkla — her şeyi otomatik kurar
+
+## Kullanım
+
+### Her kullanımda
+
+**Adım 1:** `start_chrome.bat` dosyasına çift tıkla
+- Chrome debug modunda açılır
+- İlk kez açıyorsan Instagram'a giriş yap (sonraki açılışlarda oturum kayıtlı gelir)
+
+**Adım 2:** Yeni bir terminalde botu başlat
+```
+python bot.py
 ```
 
-### 2. Chrome profil yolunu ayarla
-`config.py` dosyasını aç ve `CHROME_USER_DATA_DIR` değerini kendi kullanıcı adına göre düzenle:
+**Durdurmak için:** `Ctrl+C`
 
-```python
-CHROME_USER_DATA_DIR = r"C:\Users\<SENİN_KULLANICI_ADIN>\AppData\Local\Google\Chrome\User Data"
-CHROME_PROFILE_DIR   = "Default"   # veya "Profile 1", "Profile 2" vb.
-```
+## Dosyaları Özelleştirme
 
-> **Profil adını bulmak için:** Chrome'u aç → `chrome://version/` → "Profil Yolu" satırına bak.
-
-### 3. Post URL'lerini ekle
-`posts.txt` dosyasını aç, her satıra bir Instagram post URL'si yaz:
+### `posts.txt` — Yorum yapılacak postlar
+Her satıra bir Instagram post URL'si yaz:
 ```
 https://www.instagram.com/p/ABC123/
 https://www.instagram.com/p/DEF456/
 ```
 
-### 4. Yorumları özelleştir
-`comments.json` dosyasındaki yorum listesini dilediğin gibi düzenle.
-
----
-
-## Çalıştırma
-
-> **Önemli:** Botu çalıştırmadan önce Chrome'u **tamamen kapat**.  
-> Playwright mevcut profili açacağından aynı profil iki kez açık olamaz.
-
-```bash
-python bot.py
+### `comments.json` — Yorum havuzu
+Buraya istediğin yorumları ekle. Bot her seferinde rastgele birini seçer:
+```json
+[
+  "Harika bir paylaşım! 🔥",
+  "Çok güzel olmuş 👏",
+  "Muhteşem! ✨"
+]
 ```
 
-Loglar hem terminale (renkli) hem `bot.log` dosyasına yazılır.
-
----
-
-## Dosya Yapısı
-
-```
-social-bot/
-├── bot.py           ← Ana bot
-├── config.py        ← Tüm ayarlar
-├── comments.json    ← Yorum havuzu
-├── posts.txt        ← Post URL listesi
-├── bot.log          ← Log dosyası (otomatik oluşur)
-└── requirements.txt
-```
-
----
-
-## Özelleştirme (config.py)
+### `config.py` — Hız ve zamanlama ayarları
 
 | Ayar | Açıklama | Varsayılan |
 |---|---|---|
-| `TYPING_DELAY_MIN_MS / MAX_MS` | Karakter yazma hızı (ms) | 60–220 ms |
-| `AFTER_COMMENT_MIN / MAX` | Yorum sonrası bekleme (sn) | 8–20 sn |
-| `PAGE_LOAD_MIN / MAX` | Sayfa yükleme bekleme (sn) | 4–8 sn |
-| `MAX_RETRIES` | Hata durumunda tekrar deneme | 2 |
-| `HEADLESS` | `True` → tarayıcı görünmez | `False` |
+| `COMMENT_INTERVAL_S` | Yorumlar arası bekleme (sn) | `10` |
+| `TYPING_DELAY_MIN_MS` / `MAX_MS` | Karakter yazma hızı | `60–220 ms` |
+| `PAGE_LOAD_MIN` / `MAX` | Sayfa yükleme bekleme | `4–8 sn` |
+| `MAX_RETRIES` | Hata durumunda tekrar deneme | `2` |
+
+## Proje Yapısı
+
+```
+├── bot.py            ← Ana bot
+├── config.py         ← Tüm ayarlar
+├── comments.json     ← Yorum havuzu
+├── posts.txt         ← Post URL listesi
+├── start_chrome.bat  ← Chrome'u debug modunda başlatır
+├── setup.bat         ← Kurulum scripti
+├── requirements.txt  ← Python bağımlılıkları
+└── bot.log           ← Log dosyası (otomatik oluşur)
+```
