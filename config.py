@@ -39,7 +39,7 @@ ERROR_WAIT_MAX = 15
 
 # ─── Bot Davranışı ────────────────────────────────────────────────────────────
 MAX_RETRIES          = 2   # Bir post için max deneme sayısı
-COMMENT_INTERVAL_S   = 10  # Yorumlar arası bekleme süresi (saniye)
+COMMENT_INTERVAL_S   = 5  # Yorumlar arası bekleme süresi (saniye)
 
 # ─── Etiket Permütasyon Ayarları ─────────────────────────────────────────────
 # comments.json içindeki etiketlerden kaçlı gruplar oluşturulsun?

@@ -322,3 +322,31 @@ Call log:
 2026-05-08 16:54:25 [INFO] 
 Bot manuel olarak durduruldu (Ctrl+C).
 2026-05-08 16:54:25 [INFO] Özet → Başarılı: 2 | Hata: 0 | Toplam: 2
+2026-05-08 16:57:11 [INFO] 1 post URL'si yüklendi.
+2026-05-08 16:57:11 [INFO] 3 etiket yüklendi.
+2026-05-08 16:57:11 [INFO] Permütasyon üretildi: 3 etiket × 3'li gruplar = 6 farklı yorum
+2026-05-08 16:57:11 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 16:57:11 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 16:57:12 [INFO] Chrome'a başarıyla bağlanıldı (deneme 1)
+2026-05-08 16:57:12 [INFO] Bot başlatıldı. 1 post | 6 permütasyon
+2026-05-08 16:57:12 [INFO] Durdurmak için Ctrl+C
+2026-05-08 16:57:12 [INFO] ──────────────────────────────────────────────────
+2026-05-08 16:57:12 [INFO] [Tur #1] Permütasyon 1/6
+2026-05-08 16:57:12 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 16:57:12 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 16:57:13 [DEBUG] Bekleniyor: 6.54s
+2026-05-08 16:57:25 [INFO] Yorum yazılıyor: "@tempsmemont  @kun_feyekun1111  @mehmet.meneksee "
+2026-05-08 16:57:25 [DEBUG] Bekleniyor: 2.39s
+2026-05-08 16:57:35 [DEBUG] Bekleniyor: 2.33s
+2026-05-08 16:57:43 [DEBUG] Buton aktifleşme zaman aşımı, yine de deneniyor.
+2026-05-08 16:57:46 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-08 16:57:46 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-08 16:57:52 [WARNING] Textarea temizlenmedi — yorum gönderilmemiş olabilir.
+2026-05-08 16:57:52 [INFO] ✓ Başarılı | Toplam: 1 başarılı / 1 deneme
+2026-05-08 16:57:52 [INFO] ──────────────────────────────────────────────────
+2026-05-08 16:57:57 [INFO] 
+Bot manuel olarak durduruldu (Ctrl+C).
+2026-05-08 16:57:57 [INFO] Özet → Başarılı: 1 | Hata: 0 | Toplam: 1
