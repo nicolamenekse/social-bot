@@ -1,0 +1,2 @@
+playwright>=1.44.0
+colorlog>=6.8.2

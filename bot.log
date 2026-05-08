@@ -1,0 +1,99 @@
+2026-05-08 15:53:51 [INFO] 3 post URL'si yüklendi.
+2026-05-08 15:53:51 [INFO] 15 yorum yüklendi.
+2026-05-08 15:53:52 [INFO] Chrome başlatılıyor (mevcut profil)…
+2026-05-08 15:56:12 [INFO] 3 post URL'si yüklendi.
+2026-05-08 15:56:12 [INFO] 15 yorum yüklendi.
+2026-05-08 15:56:12 [INFO] Chrome başlatılıyor (mevcut profil)…
+2026-05-08 15:59:20 [INFO] 1 post URL'si yüklendi.
+2026-05-08 15:59:20 [INFO] 15 yorum yüklendi.
+2026-05-08 15:59:21 [INFO] Chrome başlatılıyor (mevcut profil)…
+2026-05-08 16:02:51 [CRITICAL] Tarayıcı başlatılamadı: BrowserType.launch_persistent_context: Timeout 180000ms exceeded.
+Call log:
+  - <launching> C:\Program Files\Google\Chrome\Application\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --profile-directory=Default --disable-blink-features=AutomationControlled --no-first-run --no-default-browser-check --user-data-dir=C:\Users\HP VICTUS\AppData\Local\Google\Chrome\User Data --remote-debugging-pipe about:blank
+  - <launched> pid=13156
+  - [pid=13156][err]
+  - [pid=13156][err] DevTools remote debugging requires a non-default data directory. Specify this using --user-data-dir.
+  - [pid=13156][err] [13156:5372:0508/155921.539:ERROR:chrome\browser\ui\webui\ntp\new_tab_ui.cc:53] Requested load of chrome://newtab/ for incorrect profile type.
+  - [pid=13156][err] [13156:5372:0508/155921.577:ERROR:chrome\browser\ui\webui\ntp\new_tab_ui.cc:53] Requested load of chrome://newtab/ for incorrect profile type.
+  - [pid=13156][err] [13156:8860:0508/155924.558:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+  - [pid=13156][err] [13156:8860:0508/155948.481:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+  - [pid=13156][err] [13156:8860:0508/160036.554:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+  - [pid=13156][err] [13156:8860:0508/160203.857:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+
+2026-05-08 16:03:35 [INFO] 1 post URL'si yüklendi.
+2026-05-08 16:03:35 [INFO] 15 yorum yüklendi.
+2026-05-08 16:03:42 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 16:03:42 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 16:03:42 [CRITICAL] Chrome'a bağlanılamadı: BrowserType.connect_over_cdp: connect ECONNREFUSED ::1:9222
+Call log:
+  - <ws preparing> retrieving websocket url from http://localhost:9222
+
+  → start_chrome.bat dosyasını çalıştırıp Chrome'un tam açıldığından emin ol.
+2026-05-08 16:04:37 [INFO] 1 post URL'si yüklendi.
+2026-05-08 16:04:37 [INFO] 15 yorum yüklendi.
+2026-05-08 16:04:37 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 16:04:37 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 16:04:38 [CRITICAL] Chrome'a bağlanılamadı: BrowserType.connect_over_cdp: connect ECONNREFUSED ::1:9222
+Call log:
+  - <ws preparing> retrieving websocket url from http://localhost:9222
+
+  → start_chrome.bat dosyasını çalıştırıp Chrome'un tam açıldığından emin ol.
+2026-05-08 16:06:02 [INFO] 1 post URL'si yüklendi.
+2026-05-08 16:06:02 [INFO] 15 yorum yüklendi.
+2026-05-08 16:06:02 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 16:06:02 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 16:06:03 [CRITICAL] Chrome'a bağlanılamadı: BrowserType.connect_over_cdp: connect ECONNREFUSED ::1:9222
+Call log:
+  - <ws preparing> retrieving websocket url from http://localhost:9222
+
+  → start_chrome.bat dosyasını çalıştırıp Chrome'un tam açıldığından emin ol.
+2026-05-08 16:14:15 [INFO] 1 post URL'si yüklendi.
+2026-05-08 16:14:15 [INFO] 15 yorum yüklendi.
+2026-05-08 16:14:16 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 16:14:16 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 16:14:16 [INFO] Chrome'a başarıyla bağlanıldı (deneme 1)
+2026-05-08 16:14:16 [INFO] Bot başlatıldı. Toplam post: 1
+2026-05-08 16:14:16 [INFO] ──────────────────────────────────────────────────
+2026-05-08 16:14:16 [INFO] [1/1] İşleniyor…
+2026-05-08 16:14:16 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 16:14:18 [DEBUG] Bekleniyor: 7.24s
+2026-05-08 16:14:30 [INFO] Yorum yazılıyor: "Wow, bu inanılmaz! 😲"
+2026-05-08 16:14:30 [DEBUG] Bekleniyor: 1.91s
+2026-05-08 16:14:35 [DEBUG] Bekleniyor: 1.85s
+2026-05-08 16:14:42 [INFO] Yorum gönderildi (buton).
+2026-05-08 16:14:42 [DEBUG] Bekleniyor: 10.87s
+2026-05-08 16:14:53 [INFO] ✓ Başarılı: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 16:14:53 [INFO] ──────────────────────────────────────────────────
+2026-05-08 16:14:53 [INFO] Bot tamamlandı.
+2026-05-08 16:14:53 [INFO] Özet → Başarılı: 1 | Hata/Atlanan: 0
+2026-05-08 16:20:20 [INFO] 1 post URL'si yüklendi.
+2026-05-08 16:20:20 [INFO] 15 yorum yüklendi.
+2026-05-08 16:20:20 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 16:20:20 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 16:20:21 [INFO] Chrome'a başarıyla bağlanıldı (deneme 1)
+2026-05-08 16:20:21 [INFO] Bot başlatıldı. 1 post, 15 yorum havuzu.
+2026-05-08 16:20:21 [INFO] Durdurmak için Ctrl+C
+2026-05-08 16:20:21 [INFO] ──────────────────────────────────────────────────
+2026-05-08 16:20:21 [INFO] [Tur #1] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 16:20:21 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 16:20:22 [DEBUG] Bekleniyor: 6.33s
+2026-05-08 16:20:34 [INFO] Yorum yazılıyor: "Efsane paylaşım 💯"
+2026-05-08 16:20:34 [DEBUG] Bekleniyor: 1.35s
+2026-05-08 16:20:38 [DEBUG] Bekleniyor: 2.18s
+2026-05-08 16:20:40 [INFO] Yorum gönderildi (Enter).
+2026-05-08 16:20:41 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-08 16:20:41 [INFO] ✓ Başarılı | Toplam: 1 başarılı / 1 deneme
+2026-05-08 16:20:41 [INFO] ──────────────────────────────────────────────────
+2026-05-08 16:20:51 [INFO] [Tur #2] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 16:20:51 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 16:20:53 [DEBUG] Bekleniyor: 5.67s
+2026-05-08 16:21:04 [INFO] Yorum yazılıyor: "Gerçekten muhteşem bir paylaşım 🙌"
+2026-05-08 16:21:04 [DEBUG] Bekleniyor: 2.06s
+2026-05-08 16:21:11 [DEBUG] Bekleniyor: 2.43s
+2026-05-08 16:21:14 [INFO] Yorum gönderildi (Enter).
+2026-05-08 16:21:14 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-08 16:21:14 [INFO] ✓ Başarılı | Toplam: 2 başarılı / 2 deneme
+2026-05-08 16:21:14 [INFO] ──────────────────────────────────────────────────
+2026-05-08 16:21:20 [INFO] 
+Bot manuel olarak durduruldu (Ctrl+C).
+2026-05-08 16:21:20 [INFO] Özet → Başarılı: 2 | Hata: 0 | Toplam: 2
