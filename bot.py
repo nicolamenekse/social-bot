@@ -13,6 +13,7 @@ Kullanım:
   4. Durdurmak için: Ctrl+C
 """
 
+import itertools
 import json
 import logging
 import random
@@ -92,12 +93,36 @@ def load_posts(path: str) -> list[str]:
 
 
 def load_comments(path: str) -> list[str]:
-    comments = json.loads(Path(path).read_text(encoding="utf-8"))
-    if not comments:
+    """comments.json'daki etiket listesini okur."""
+    tags = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not tags:
         log.critical("comments.json boş!")
         sys.exit(1)
-    log.info(f"{len(comments)} yorum yüklendi.")
-    return comments
+    log.info(f"{len(tags)} etiket yüklendi.")
+    return tags
+
+
+def build_permutations(tags: list[str], per_comment: int) -> list[str]:
+    """
+    Etiketlerin tüm permütasyonlarını oluşturur.
+    Her permütasyon tek bir yorum dizisi olur: "@a @b @c"
+    """
+    if per_comment > len(tags):
+        per_comment = len(tags)
+        log.warning(
+            f"TAGS_PER_COMMENT etiket sayısından büyük, {per_comment}'e düşürüldü."
+        )
+
+    perms = [
+        " ".join(p)
+        for p in itertools.permutations(tags, per_comment)
+    ]
+    random.shuffle(perms)   # ilk çalıştırmada sıra rastgele başlasın
+    log.info(
+        f"Permütasyon üretildi: {len(tags)} etiket × {per_comment}'li gruplar "
+        f"= {len(perms)} farklı yorum"
+    )
+    return perms
 
 
 # ─── Instagram Yorum Gönderme ─────────────────────────────────────────────────
@@ -125,59 +150,91 @@ def find_comment_box(page) -> object | None:
     return None
 
 
-def human_type(locator, text: str) -> None:
-    """Metni insan gibi karakter-karakter yazar."""
+def human_type(page, locator, text: str) -> None:
+    """
+    Metni insan gibi karakter-karakter yazar.
+    page.keyboard.type() kullanır — React synthetic event'lerini tetikler.
+    """
     locator.click()
     rand_sleep(config.CLICK_DELAY_MIN, config.CLICK_DELAY_MAX)
     for char in text:
-        locator.type(char, delay=random.randint(
-            config.TYPING_DELAY_MIN_MS,
-            config.TYPING_DELAY_MAX_MS,
-        ))
+        page.keyboard.type(char)
+        time.sleep(random.randint(config.TYPING_DELAY_MIN_MS, config.TYPING_DELAY_MAX_MS) / 1000)
 
 
 def submit_comment(page, textarea_locator) -> bool:
     """
-    Yorumu gönderir. Üç yöntem sırayla denenir:
-      1. form içindeki submit butonu (JavaScript click — en güvenilir)
-      2. Enter tuşu
-      3. Sayfadaki herhangi bir aktif submit butonu
+    Yorumu gönderir. Dört yöntem sırayla denenir.
+    Yazma sonrası submit butonu enabled olana kadar beklenir.
     """
-    # Yöntem 1: formdaki submit butonu — JS ile tıkla
+    # Yazı sonrası React'ın butonu aktifleştirmesini bekle
+    try:
+        page.wait_for_function(
+            """() => {
+                const ta = document.querySelector(
+                    "textarea[placeholder*='yorum'], textarea[placeholder*='comment'], form textarea"
+                );
+                if (!ta || !ta.value) return false;
+                const form = ta.closest('form');
+                if (!form) return false;
+                const btn = form.querySelector('button[type="submit"]');
+                return btn && !btn.disabled;
+            }""",
+            timeout=5_000,
+        )
+        log.debug("Submit butonu aktif hale geldi.")
+    except PWTimeout:
+        log.debug("Buton aktifleşme zaman aşımı, yine de deneniyor.")
+
+    # Yöntem 1: form içindeki enabled submit butonunu Playwright ile tıkla
+    try:
+        form_btn = page.locator("form:has(textarea) button[type='submit']").first
+        form_btn.wait_for(state="visible", timeout=3_000)
+        form_btn.click(force=True, timeout=3_000)
+        log.info("Yorum gönderildi (form submit butonu).")
+        return True
+    except Exception as exc:
+        log.debug(f"Yöntem 1 başarısız: {exc}")
+
+    # Yöntem 2: JS ile form butonunu tıkla (disabled olsa bile)
     try:
         clicked = page.evaluate("""() => {
-            const textarea = document.querySelector(
+            const ta = document.querySelector(
                 "textarea[placeholder*='yorum'], textarea[placeholder*='comment'], form textarea"
             );
-            if (!textarea) return false;
-            const form = textarea.closest('form');
+            if (!ta) return false;
+            const form = ta.closest('form');
             if (!form) return false;
-            const btn = form.querySelector('button[type="submit"], button:not([disabled])');
-            if (btn) { btn.click(); return true; }
-            return false;
+            const btn = form.querySelector('button[type="submit"]')
+                     || form.querySelector('button');
+            if (!btn) return false;
+            btn.removeAttribute('disabled');
+            btn.click();
+            return true;
         }""")
         if clicked:
-            log.info("Yorum gönderildi (JS form butonu).")
+            log.info("Yorum gönderildi (JS force click).")
             return True
     except Exception as exc:
-        log.debug(f"JS submit başarısız: {exc}")
+        log.debug(f"Yöntem 2 başarısız: {exc}")
 
-    # Yöntem 2: Enter tuşu
+    # Yöntem 3: Escape (dropdown kapat) + Enter (gönder)
     try:
+        page.keyboard.press("Escape")
+        time.sleep(0.3)
         textarea_locator.press("Enter")
-        log.info("Yorum gönderildi (Enter).")
+        log.info("Yorum gönderildi (Escape+Enter).")
         return True
     except Exception as exc:
-        log.debug(f"Enter başarısız: {exc}")
+        log.debug(f"Yöntem 3 başarısız: {exc}")
 
-    # Yöntem 3: Sayfadaki herhangi bir submit butonu
+    # Yöntem 4: Ctrl+Enter
     try:
-        btn = page.locator("button[type='submit']").last
-        btn.click(timeout=3_000)
-        log.info("Yorum gönderildi (genel submit butonu).")
+        page.keyboard.press("Control+Enter")
+        log.info("Yorum gönderildi (Ctrl+Enter).")
         return True
     except Exception as exc:
-        log.warning(f"Tüm submit yöntemleri başarısız: {exc}")
+        log.warning(f"Tüm yöntemler başarısız: {exc}")
         return False
 
 
@@ -209,12 +266,16 @@ def comment_on_post(page, url: str, comment: str) -> bool:
 
     log.info(f'Yorum yazılıyor: "{comment}"')
     try:
-        human_type(textarea, comment)
+        human_type(page, textarea, comment)
     except Exception as exc:
         log.warning(f"Yazma hatası: {exc}")
         return False
 
     rand_sleep(config.BEFORE_SUBMIT_MIN, config.BEFORE_SUBMIT_MAX)
+
+    # @ etiket önerisi dropdown'ını kapat (varsa Escape ile)
+    page.keyboard.press("Escape")
+    time.sleep(0.4)
 
     # Gönder
     ok = submit_comment(page, textarea)
@@ -243,7 +304,8 @@ def comment_on_post(page, url: str, comment: str) -> bool:
 
 def run_bot() -> None:
     posts    = load_posts(config.POSTS_FILE)
-    comments = load_comments(config.COMMENTS_FILE)
+    tags     = load_comments(config.COMMENTS_FILE)
+    perms    = build_permutations(tags, config.TAGS_PER_COMMENT)
 
     stats = {"success": 0, "error": 0, "total": 0}
 
@@ -283,20 +345,25 @@ def run_bot() -> None:
             "Object.defineProperty(navigator, 'webdriver', { get: () => undefined });"
         )
 
-        log.info(f"Bot başlatıldı. {len(posts)} post, {len(comments)} yorum havuzu.")
+        log.info(f"Bot başlatıldı. {len(posts)} post | {len(perms)} permütasyon")
         log.info("Durdurmak için Ctrl+C")
         log.info("─" * 50)
 
-        post_cycle = list(posts)  # sıradaki post indeksini takip et
-        post_idx   = 0
+        post_idx = 0
+        perm_idx = 0   # permütasyonları sırayla tüket
 
         try:
             while True:
-                url     = post_cycle[post_idx % len(post_cycle)]
-                comment = random.choice(comments)
+                url     = posts[post_idx % len(posts)]
+                comment = perms[perm_idx % len(perms)]
                 stats["total"] += 1
 
-                log.info(f"[Tur #{stats['total']}] Post: {url}")
+                log.info(
+                    f"[Tur #{stats['total']}] "
+                    f"Permütasyon {perm_idx % len(perms) + 1}/{len(perms)}"
+                )
+
+                log.info(f"Post: {url}")
 
                 success = False
                 for attempt in range(1, config.MAX_RETRIES + 1):
@@ -319,6 +386,13 @@ def run_bot() -> None:
                     log.warning(f"✗ Atlandı | Hata: {stats['error']} / {stats['total']}")
 
                 post_idx += 1
+                perm_idx += 1
+
+                # Tüm permütasyonlar bitince listeyi yeniden karıştır
+                if perm_idx > 0 and perm_idx % len(perms) == 0:
+                    random.shuffle(perms)
+                    log.info("♻ Tüm permütasyonlar tamamlandı, liste yeniden karıştırıldı.")
+
                 log.info("─" * 50)
                 countdown(config.COMMENT_INTERVAL_S, "Sonraki yorum")
 
