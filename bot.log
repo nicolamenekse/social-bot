@@ -350,3 +350,352 @@ Call log:
 2026-05-08 16:57:57 [INFO] 
 Bot manuel olarak durduruldu (Ctrl+C).
 2026-05-08 16:57:57 [INFO] Özet → Başarılı: 1 | Hata: 0 | Toplam: 1
+2026-05-08 19:12:04 [INFO] 1 post URL'si yüklendi.
+2026-05-08 19:12:04 [INFO] 2 etiket yüklendi.
+2026-05-08 19:12:04 [WARNING] TAGS_PER_COMMENT etiket sayısından büyük, 2'e düşürüldü.
+2026-05-08 19:12:04 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-08 19:12:05 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 19:12:05 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 19:12:05 [INFO] Chrome'a başarıyla bağlanıldı (deneme 1)
+2026-05-08 19:12:05 [INFO] Bot başlatıldı. 1 post | 2 permütasyon
+2026-05-08 19:12:05 [INFO] Durdurmak için Ctrl+C
+2026-05-08 19:12:05 [INFO] ──────────────────────────────────────────────────
+2026-05-08 19:12:05 [INFO] [Tur #1] Permütasyon 1/2
+2026-05-08 19:12:05 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:12:05 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:12:07 [DEBUG] Bekleniyor: 7.23s
+2026-05-08 19:12:19 [INFO] Yorum yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-08 19:12:19 [DEBUG] Bekleniyor: 1.26s
+2026-05-08 19:12:26 [DEBUG] Bekleniyor: 2.37s
+2026-05-08 19:12:34 [DEBUG] Buton aktifleşme zaman aşımı, yine de deneniyor.
+2026-05-08 19:12:37 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-08 19:12:37 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-08 19:12:38 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-08 19:12:38 [INFO] ✓ Başarılı | Toplam: 1 başarılı / 1 deneme
+2026-05-08 19:12:38 [INFO] ──────────────────────────────────────────────────
+2026-05-08 19:12:43 [INFO] [Tur #2] Permütasyon 2/2
+2026-05-08 19:12:43 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:12:43 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:12:45 [DEBUG] Bekleniyor: 5.36s
+2026-05-08 19:12:55 [INFO] Yorum yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-08 19:12:55 [DEBUG] Bekleniyor: 1.94s
+2026-05-08 19:13:02 [DEBUG] Bekleniyor: 2.22s
+2026-05-08 19:13:09 [DEBUG] Buton aktifleşme zaman aşımı, yine de deneniyor.
+2026-05-08 19:13:12 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-08 19:13:13 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-08 19:13:14 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-08 19:13:14 [INFO] ✓ Başarılı | Toplam: 2 başarılı / 2 deneme
+2026-05-08 19:13:14 [INFO] ♻ Tüm permütasyonlar tamamlandı, liste yeniden karıştırıldı.
+2026-05-08 19:13:14 [INFO] ──────────────────────────────────────────────────
+2026-05-08 19:13:19 [INFO] [Tur #3] Permütasyon 1/2
+2026-05-08 19:13:19 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:13:19 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:13:21 [DEBUG] Bekleniyor: 7.07s
+2026-05-08 19:13:24 [INFO] 
+Bot manuel olarak durduruldu (Ctrl+C).
+2026-05-08 19:13:24 [INFO] Özet → Başarılı: 2 | Hata: 0 | Toplam: 3
+2026-05-08 19:36:29 [INFO] 1 post URL'si yüklendi.
+2026-05-08 19:36:29 [INFO] 2 etiket yüklendi.
+2026-05-08 19:36:29 [WARNING] TAGS_PER_COMMENT etiket sayısından büyük, 2'e düşürüldü.
+2026-05-08 19:36:29 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-08 19:36:30 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 19:36:30 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 19:36:30 [INFO] Chrome'a başarıyla bağlanıldı (deneme 1)
+2026-05-08 19:36:30 [INFO] Bot başlatıldı. 1 post | 2 permütasyon
+2026-05-08 19:36:30 [INFO] Durdurmak için Ctrl+C
+2026-05-08 19:36:30 [INFO] ──────────────────────────────────────────────────
+2026-05-08 19:36:30 [INFO] [Tur #1] Permütasyon 1/2
+2026-05-08 19:36:30 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:36:30 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:36:32 [DEBUG] Bekleniyor: 7.21s
+2026-05-08 19:36:44 [INFO] Yorum yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-08 19:36:44 [DEBUG] Bekleniyor: 1.99s
+2026-05-08 19:36:50 [DEBUG] Bekleniyor: 3.38s
+2026-05-08 19:36:59 [DEBUG] Buton aktifleşme zaman aşımı, yine de deneniyor.
+2026-05-08 19:37:02 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-08 19:37:02 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-08 19:37:04 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-08 19:37:04 [INFO] ✓ Başarılı | Toplam: 1 başarılı / 1 deneme
+2026-05-08 19:37:04 [INFO] ──────────────────────────────────────────────────
+2026-05-08 19:37:09 [INFO] [Tur #2] Permütasyon 2/2
+2026-05-08 19:37:09 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:37:09 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 19:37:10 [DEBUG] Bekleniyor: 6.34s
+2026-05-08 19:37:22 [INFO] Yorum yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-08 19:37:23 [DEBUG] Bekleniyor: 1.45s
+2026-05-08 19:37:29 [DEBUG] Bekleniyor: 1.7s
+2026-05-08 19:37:36 [DEBUG] Buton aktifleşme zaman aşımı, yine de deneniyor.
+2026-05-08 19:37:39 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-08 19:37:40 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-08 19:37:41 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-08 19:37:41 [INFO] ✓ Başarılı | Toplam: 2 başarılı / 2 deneme
+2026-05-08 19:37:41 [INFO] ♻ Tüm permütasyonlar tamamlandı, liste yeniden karıştırıldı.
+2026-05-08 19:37:41 [INFO] ──────────────────────────────────────────────────
+2026-05-08 19:37:46 [INFO] 
+Bot manuel olarak durduruldu (Ctrl+C).
+2026-05-08 19:37:46 [INFO] Özet → Başarılı: 2 | Hata: 0 | Toplam: 2
+2026-05-08 23:18:57 [INFO] 1 post URL'si yüklendi.
+2026-05-08 23:18:57 [INFO] 2 etiket yüklendi.
+2026-05-08 23:18:57 [WARNING] TAGS_PER_COMMENT etiket sayısından büyük, 2'e düşürüldü.
+2026-05-08 23:18:57 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-08 23:18:57 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-08 23:18:57 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-08 23:18:58 [INFO] Chrome'a başarıyla bağlanıldı (deneme 1)
+2026-05-08 23:18:58 [INFO] Bot başlatıldı. 1 post | 2 permütasyon
+2026-05-08 23:18:58 [INFO] Durdurmak için Ctrl+C
+2026-05-08 23:18:58 [INFO] ──────────────────────────────────────────────────
+2026-05-08 23:18:58 [INFO] [Tur #1] Permütasyon 1/2
+2026-05-08 23:18:58 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 23:18:58 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 23:18:59 [DEBUG] Bekleniyor: 7.55s
+2026-05-08 23:19:12 [INFO] Yorum yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-08 23:19:12 [DEBUG] Bekleniyor: 2.99s
+2026-05-08 23:19:19 [DEBUG] Bekleniyor: 2.8s
+2026-05-08 23:19:28 [DEBUG] Buton aktifleşme zaman aşımı, yine de deneniyor.
+2026-05-08 23:19:31 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-08 23:19:31 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-08 23:19:32 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-08 23:19:32 [INFO] ✓ Başarılı | Toplam: 1 başarılı / 1 deneme
+2026-05-08 23:19:32 [INFO] ──────────────────────────────────────────────────
+2026-05-08 23:19:37 [INFO] [Tur #2] Permütasyon 2/2
+2026-05-08 23:19:37 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 23:19:37 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-08 23:19:38 [DEBUG] Bekleniyor: 6.74s
+2026-05-08 23:19:50 [INFO] Yorum yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-08 23:19:50 [DEBUG] Bekleniyor: 1.44s
+2026-05-08 23:19:57 [DEBUG] Bekleniyor: 2.93s
+2026-05-08 23:20:05 [DEBUG] Buton aktifleşme zaman aşımı, yine de deneniyor.
+2026-05-08 23:20:08 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-08 23:20:08 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-08 23:20:10 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-08 23:20:10 [INFO] ✓ Başarılı | Toplam: 2 başarılı / 2 deneme
+2026-05-08 23:20:10 [INFO] ♻ Tüm permütasyonlar tamamlandı, liste yeniden karıştırıldı.
+2026-05-08 23:20:10 [INFO] ──────────────────────────────────────────────────
+2026-05-08 23:20:14 [INFO] 
+Bot manuel olarak durduruldu (Ctrl+C).
+2026-05-08 23:20:14 [INFO] Özet → Başarılı: 2 | Hata: 0 | Toplam: 2
+2026-05-09 00:07:13 [INFO] 1 post URL'si yüklendi.
+2026-05-09 00:07:13 [INFO] 2 etiket yüklendi.
+2026-05-09 00:07:13 [WARNING] TAGS_PER_COMMENT etiket sayısından büyük, 2'e düşürüldü.
+2026-05-09 00:07:13 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-09 00:07:14 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-09 00:07:14 [INFO] (Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)
+2026-05-09 00:07:14 [INFO] Chrome'a başarıyla bağlanıldı (deneme 1)
+2026-05-09 00:07:14 [INFO] Bot başlatıldı. 1 post | 2 permütasyon
+2026-05-09 00:07:14 [INFO] Durdurmak için Ctrl+C
+2026-05-09 00:07:14 [INFO] ──────────────────────────────────────────────────
+2026-05-09 00:07:14 [INFO] [Tur #1] Permütasyon 1/2
+2026-05-09 00:07:14 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-09 00:07:14 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-09 00:07:15 [DEBUG] Bekleniyor: 5.91s
+2026-05-09 00:07:26 [INFO] Yorum yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 00:07:26 [DEBUG] Bekleniyor: 2.23s
+2026-05-09 00:07:34 [DEBUG] Bekleniyor: 2.87s
+2026-05-09 00:07:42 [DEBUG] Buton aktifleşme zaman aşımı, yine de deneniyor.
+2026-05-09 00:07:45 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 00:07:45 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 00:07:46 [INFO] Yorum onaylandı (textarea temizlendi).
+2026-05-09 00:07:46 [INFO] ✓ Başarılı | Toplam: 1 başarılı / 1 deneme
+2026-05-09 00:07:46 [INFO] ──────────────────────────────────────────────────
+2026-05-09 00:07:51 [INFO] [Tur #2] Permütasyon 2/2
+2026-05-09 00:07:51 [INFO] Post: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-09 00:07:51 [INFO] Post açılıyor: https://www.instagram.com/p/DYCMx3zsNP1/
+2026-05-09 00:07:52 [DEBUG] Bekleniyor: 6.02s
+2026-05-09 00:07:58 [INFO] 
+Bot manuel olarak durduruldu (Ctrl+C).
+2026-05-09 00:07:58 [INFO] Özet → Başarılı: 1 | Hata: 0 | Toplam: 2
+2026-05-09 14:53:27 [INFO] 2 post URL'si yüklendi.
+2026-05-09 14:53:27 [INFO] 2 etiket yüklendi.
+2026-05-09 14:53:27 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-09 14:53:27 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-09 14:53:28 [INFO] Bağlandı (deneme 1)
+2026-05-09 14:53:28 [INFO] Bot başlatıldı → 2 post EŞ ZAMANLI | 2 permütasyon
+2026-05-09 14:53:28 [INFO] Paralel sekme limiti: 5
+2026-05-09 14:53:28 [INFO] Durdurmak için Ctrl+C
+2026-05-09 14:53:28 [INFO] ──────────────────────────────────────────────────
+2026-05-09 14:53:28 [INFO] ━━━ TUR #1 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 14:53:28 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 14:53:28 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 14:53:28 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 14:53:42 [INFO] [DYCMx3zsNP1] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 14:53:43 [INFO] [DXcSeSyjGMK] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 14:54:00 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 14:54:00 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 14:54:00 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 14:54:00 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 14:54:01 [INFO] [DYCMx3zsNP1] Yorum onaylandı ✓
+2026-05-09 14:54:01 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 14:54:01 [INFO] Tur #1 tamamlandı → Başarılı: 2 | Hata: 0
+2026-05-09 14:54:01 [INFO] ──────────────────────────────────────────────────
+2026-05-09 14:54:01 [INFO] 10 saniye bekleniyor…
+2026-05-09 14:54:12 [INFO] ━━━ TUR #2 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 14:54:12 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 14:54:12 [INFO] Tur #2 tamamlandı → Başarılı: 2 | Hata: 2
+2026-05-09 14:54:12 [INFO] ──────────────────────────────────────────────────
+2026-05-09 14:54:12 [INFO] 10 saniye bekleniyor…
+2026-05-09 14:54:20 [INFO] 
+Bot durduruldu (Ctrl+C).
+2026-05-09 14:56:23 [INFO] 2 post URL'si yüklendi.
+2026-05-09 14:56:23 [INFO] 2 etiket yüklendi.
+2026-05-09 14:56:23 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-09 14:56:23 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-09 14:56:23 [INFO] Bağlandı (deneme 1)
+2026-05-09 14:56:23 [INFO] Bot başlatıldı → 2 post EŞ ZAMANLI | 2 permütasyon
+2026-05-09 14:56:23 [INFO] Paralel sekme limiti: 5
+2026-05-09 14:56:23 [INFO] Durdurmak için Ctrl+C
+2026-05-09 14:56:23 [INFO] ──────────────────────────────────────────────────
+2026-05-09 14:56:23 [INFO] ━━━ TUR #1 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 14:56:23 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 14:56:24 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 14:56:24 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 14:56:35 [INFO] [DYCMx3zsNP1] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 14:56:36 [INFO] [DXcSeSyjGMK] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 14:56:52 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 14:56:53 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 14:56:53 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 14:56:54 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 14:56:54 [INFO] [DYCMx3zsNP1] Yorum onaylandı ✓
+2026-05-09 14:56:55 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 14:56:55 [INFO] Tur #1 tamamlandı → Başarılı: 2 | Hata: 0
+2026-05-09 14:56:55 [INFO] ──────────────────────────────────────────────────
+2026-05-09 14:56:55 [INFO] 10 saniye bekleniyor…
+2026-05-09 14:56:58 [INFO] 
+Bot durduruldu (Ctrl+C).
+2026-05-09 14:59:48 [INFO] 2 post URL'si yüklendi.
+2026-05-09 14:59:48 [INFO] 2 etiket yüklendi.
+2026-05-09 14:59:48 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-09 14:59:48 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-09 14:59:49 [INFO] Bağlandı (deneme 1)
+2026-05-09 14:59:49 [INFO] Bot başlatıldı → 2 post EŞ ZAMANLI | 2 permütasyon
+2026-05-09 14:59:49 [INFO] Paralel sekme limiti: 5
+2026-05-09 14:59:49 [INFO] Durdurmak için Ctrl+C
+2026-05-09 14:59:49 [INFO] ──────────────────────────────────────────────────
+2026-05-09 14:59:49 [INFO] ━━━ TUR #1 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 14:59:49 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 14:59:49 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 14:59:49 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 15:00:01 [INFO] [DXcSeSyjGMK] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 15:00:03 [INFO] [DYCMx3zsNP1] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 15:00:19 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 15:00:19 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 15:00:20 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 15:00:21 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 15:00:22 [INFO] [DYCMx3zsNP1] Yorum onaylandı ✓
+2026-05-09 15:00:22 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 15:00:22 [INFO] Tur #1 tamamlandı → Başarılı: 2 | Hata: 0
+2026-05-09 15:00:22 [INFO] ──────────────────────────────────────────────────
+2026-05-09 15:00:33 [INFO] ━━━ TUR #2 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 15:00:33 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 15:00:33 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 15:00:33 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 15:00:46 [INFO] [DXcSeSyjGMK] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 15:00:47 [INFO] [DYCMx3zsNP1] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 15:01:04 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 15:01:04 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 15:01:04 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 15:01:04 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 15:01:05 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 15:01:06 [INFO] [DYCMx3zsNP1] Yorum onaylandı ✓
+2026-05-09 15:01:06 [INFO] Tur #2 tamamlandı → Başarılı: 4 | Hata: 0
+2026-05-09 15:01:06 [INFO] ──────────────────────────────────────────────────
+2026-05-09 15:01:08 [INFO] 
+Bot durduruldu (Ctrl+C).
+2026-05-09 15:01:08 [INFO] Özet → Tur: 2 | Başarılı: 4 | Hata: 0
+2026-05-09 15:02:40 [INFO] 2 post URL'si yüklendi.
+2026-05-09 15:02:40 [INFO] 2 etiket yüklendi.
+2026-05-09 15:02:40 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-09 15:02:41 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-09 15:02:41 [INFO] Bağlandı (deneme 1)
+2026-05-09 15:02:41 [INFO] Bot başlatıldı → 2 post EŞ ZAMANLI | 2 permütasyon
+2026-05-09 15:02:41 [INFO] Paralel sekme limiti: 5
+2026-05-09 15:02:41 [INFO] Durdurmak için Ctrl+C
+2026-05-09 15:02:41 [INFO] 2 sekme açıldı, tüm turlarda yeniden kullanılacak.
+2026-05-09 15:02:41 [INFO] ──────────────────────────────────────────────────
+2026-05-09 15:02:41 [INFO] ━━━ TUR #1 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 15:02:41 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 15:02:41 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 15:02:41 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 15:02:53 [INFO] [DXcSeSyjGMK] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 15:02:55 [INFO] [DYCMx3zsNP1] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 15:03:12 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 15:03:12 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 15:03:13 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 15:03:13 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 15:03:13 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 15:03:14 [INFO] [DYCMx3zsNP1] Yorum onaylandı ✓
+2026-05-09 15:03:14 [INFO] Tur #1 tamamlandı → Başarılı: 2 | Hata: 0
+2026-05-09 15:03:14 [INFO] ──────────────────────────────────────────────────
+2026-05-09 15:03:24 [INFO] ━━━ TUR #2 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 15:03:24 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 15:03:24 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 15:03:24 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 15:03:36 [INFO] [DYCMx3zsNP1] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 15:03:39 [INFO] [DXcSeSyjGMK] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 15:03:53 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 15:03:54 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 15:03:54 [INFO] [DYCMx3zsNP1] Yorum onaylandı ✓
+2026-05-09 15:03:56 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 15:03:57 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 15:03:58 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 15:03:58 [INFO] Tur #2 tamamlandı → Başarılı: 4 | Hata: 0
+2026-05-09 15:03:58 [INFO] ──────────────────────────────────────────────────
+2026-05-09 15:04:01 [INFO] 
+Bot durduruldu (Ctrl+C).
+2026-05-09 15:04:01 [INFO] Özet → Tur: 2 | Başarılı: 4 | Hata: 0

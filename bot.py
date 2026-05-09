@@ -1,10 +1,10 @@
 """
-Instagram Yorum Botu — Playwright (CDP modu)
+Instagram Yorum Botu — Playwright Async (CDP modu)
+  • Tüm postlara EŞ ZAMANLI yorum yapar (her post ayrı sekme)
   • Halihazırda açık Chrome'a CDP ile bağlanır
-  • posts.txt içindeki postları sırayla döner — Ctrl+C ile durdurulana kadar
-  • Her yorum arasında 10 saniye bekler
-  • Yorum havuzundan rastgele seçim yapar, insan gibi yazar
-  • Hata olursa o turu atlar, durdurmaz
+  • Etiket permütasyonlarını sırayla döner
+  • Hata olursa o sekmeyi atlar, diğerleri devam eder
+  • Ctrl+C ile düzgünce durur
 
 Kullanım:
   1. start_chrome.bat dosyasını çalıştır
@@ -13,6 +13,7 @@ Kullanım:
   4. Durdurmak için: Ctrl+C
 """
 
+import asyncio
 import itertools
 import json
 import logging
@@ -22,7 +23,7 @@ import time
 from pathlib import Path
 
 import colorlog
-from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+from playwright.async_api import async_playwright, TimeoutError as PWTimeout
 
 import config
 
@@ -35,7 +36,7 @@ def setup_logger() -> logging.Logger:
 
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setLevel(logging.INFO)
-    console_fmt = colorlog.ColoredFormatter(
+    console_handler.setFormatter(colorlog.ColoredFormatter(
         "%(log_color)s%(asctime)s [%(levelname)s]%(reset)s %(message)s",
         datefmt="%H:%M:%S",
         log_colors={
@@ -45,8 +46,7 @@ def setup_logger() -> logging.Logger:
             "ERROR":    "red",
             "CRITICAL": "bold_red",
         },
-    )
-    console_handler.setFormatter(console_fmt)
+    ))
 
     file_handler = logging.FileHandler(config.LOG_FILE, encoding="utf-8")
     file_handler.setLevel(logging.DEBUG)
@@ -65,20 +65,6 @@ log = setup_logger()
 
 # ─── Yardımcı Fonksiyonlar ────────────────────────────────────────────────────
 
-def rand_sleep(min_s: float, max_s: float) -> None:
-    delay = round(random.uniform(min_s, max_s), 2)
-    log.debug(f"Bekleniyor: {delay}s")
-    time.sleep(delay)
-
-
-def countdown(seconds: int, label: str = "Sonraki yorum") -> None:
-    """Terminalde geri sayım gösterir."""
-    for remaining in range(seconds, 0, -1):
-        print(f"\r  ⏳ {label}: {remaining} saniye...  ", end="", flush=True)
-        time.sleep(1)
-    print("\r" + " " * 50 + "\r", end="", flush=True)
-
-
 def load_posts(path: str) -> list[str]:
     posts = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
@@ -92,8 +78,7 @@ def load_posts(path: str) -> list[str]:
     return posts
 
 
-def load_comments(path: str) -> list[str]:
-    """comments.json'daki etiket listesini okur."""
+def load_tags(path: str) -> list[str]:
     tags = json.loads(Path(path).read_text(encoding="utf-8"))
     if not tags:
         log.critical("comments.json boş!")
@@ -103,21 +88,10 @@ def load_comments(path: str) -> list[str]:
 
 
 def build_permutations(tags: list[str], per_comment: int) -> list[str]:
-    """
-    Etiketlerin tüm permütasyonlarını oluşturur.
-    Her permütasyon tek bir yorum dizisi olur: "@a @b @c"
-    """
     if per_comment > len(tags):
         per_comment = len(tags)
-        log.warning(
-            f"TAGS_PER_COMMENT etiket sayısından büyük, {per_comment}'e düşürüldü."
-        )
-
-    perms = [
-        " ".join(p)
-        for p in itertools.permutations(tags, per_comment)
-    ]
-    random.shuffle(perms)   # ilk çalıştırmada sıra rastgele başlasın
+    perms = [" ".join(p) for p in itertools.permutations(tags, per_comment)]
+    random.shuffle(perms)
     log.info(
         f"Permütasyon üretildi: {len(tags)} etiket × {per_comment}'li gruplar "
         f"= {len(perms)} farklı yorum"
@@ -125,7 +99,7 @@ def build_permutations(tags: list[str], per_comment: int) -> list[str]:
     return perms
 
 
-# ─── Instagram Yorum Gönderme ─────────────────────────────────────────────────
+# ─── Instagram Yorum Gönderme (Async) ────────────────────────────────────────
 
 COMMENT_BOX_SELECTORS = [
     "textarea[placeholder*='yorum']",
@@ -138,38 +112,31 @@ COMMENT_BOX_SELECTORS = [
 ]
 
 
-def find_comment_box(page) -> object | None:
-    """Yorum textarea'sını bulur ve locator döndürür."""
+async def find_comment_box(page):
     for sel in COMMENT_BOX_SELECTORS:
         try:
             loc = page.locator(sel).first
-            loc.wait_for(state="visible", timeout=5_000)
+            await loc.wait_for(state="visible", timeout=5_000)
             return loc
         except PWTimeout:
             continue
     return None
 
 
-def human_type(page, locator, text: str) -> None:
-    """
-    Metni insan gibi karakter-karakter yazar.
-    page.keyboard.type() kullanır — React synthetic event'lerini tetikler.
-    """
-    locator.click()
-    rand_sleep(config.CLICK_DELAY_MIN, config.CLICK_DELAY_MAX)
+async def human_type(page, locator, text: str) -> None:
+    await locator.click()
+    await asyncio.sleep(random.uniform(config.CLICK_DELAY_MIN, config.CLICK_DELAY_MAX))
     for char in text:
-        page.keyboard.type(char)
-        time.sleep(random.randint(config.TYPING_DELAY_MIN_MS, config.TYPING_DELAY_MAX_MS) / 1000)
+        await page.keyboard.type(char)
+        await asyncio.sleep(
+            random.randint(config.TYPING_DELAY_MIN_MS, config.TYPING_DELAY_MAX_MS) / 1000
+        )
 
 
-def submit_comment(page, textarea_locator) -> bool:
-    """
-    Yorumu gönderir. Dört yöntem sırayla denenir.
-    Yazma sonrası submit butonu enabled olana kadar beklenir.
-    """
-    # Yazı sonrası React'ın butonu aktifleştirmesini bekle
+async def submit_comment(page, textarea_locator) -> bool:
+    # React'ın submit butonunu aktifleştirmesini bekle
     try:
-        page.wait_for_function(
+        await page.wait_for_function(
             """() => {
                 const ta = document.querySelector(
                     "textarea[placeholder*='yorum'], textarea[placeholder*='comment'], form textarea"
@@ -182,31 +149,29 @@ def submit_comment(page, textarea_locator) -> bool:
             }""",
             timeout=5_000,
         )
-        log.debug("Submit butonu aktif hale geldi.")
     except PWTimeout:
-        log.debug("Buton aktifleşme zaman aşımı, yine de deneniyor.")
+        pass
 
-    # Yöntem 1: form içindeki enabled submit butonunu Playwright ile tıkla
+    # Yöntem 1: form submit butonu
     try:
-        form_btn = page.locator("form:has(textarea) button[type='submit']").first
-        form_btn.wait_for(state="visible", timeout=3_000)
-        form_btn.click(force=True, timeout=3_000)
+        btn = page.locator("form:has(textarea) button[type='submit']").first
+        await btn.wait_for(state="visible", timeout=3_000)
+        await btn.click(force=True, timeout=3_000)
         log.info("Yorum gönderildi (form submit butonu).")
         return True
     except Exception as exc:
         log.debug(f"Yöntem 1 başarısız: {exc}")
 
-    # Yöntem 2: JS ile form butonunu tıkla (disabled olsa bile)
+    # Yöntem 2: JS force click
     try:
-        clicked = page.evaluate("""() => {
+        clicked = await page.evaluate("""() => {
             const ta = document.querySelector(
                 "textarea[placeholder*='yorum'], textarea[placeholder*='comment'], form textarea"
             );
             if (!ta) return false;
             const form = ta.closest('form');
             if (!form) return false;
-            const btn = form.querySelector('button[type="submit"]')
-                     || form.querySelector('button');
+            const btn = form.querySelector('button[type="submit"]') || form.querySelector('button');
             if (!btn) return false;
             btn.removeAttribute('disabled');
             btn.click();
@@ -218,11 +183,11 @@ def submit_comment(page, textarea_locator) -> bool:
     except Exception as exc:
         log.debug(f"Yöntem 2 başarısız: {exc}")
 
-    # Yöntem 3: Escape (dropdown kapat) + Enter (gönder)
+    # Yöntem 3: Escape + Enter
     try:
-        page.keyboard.press("Escape")
-        time.sleep(0.3)
-        textarea_locator.press("Enter")
+        await page.keyboard.press("Escape")
+        await asyncio.sleep(0.3)
+        await textarea_locator.press("Enter")
         log.info("Yorum gönderildi (Escape+Enter).")
         return True
     except Exception as exc:
@@ -230,7 +195,7 @@ def submit_comment(page, textarea_locator) -> bool:
 
     # Yöntem 4: Ctrl+Enter
     try:
-        page.keyboard.press("Control+Enter")
+        await page.keyboard.press("Control+Enter")
         log.info("Yorum gönderildi (Ctrl+Enter).")
         return True
     except Exception as exc:
@@ -238,53 +203,48 @@ def submit_comment(page, textarea_locator) -> bool:
         return False
 
 
-def comment_on_post(page, url: str, comment: str) -> bool:
-    """
-    Verilen URL'ye gider, yorumu yazar ve gönderir.
-    Başarılı → True, hata → False
-    """
-    log.info(f"Post açılıyor: {url}")
+async def comment_on_post(page, url: str, comment: str) -> bool:
+    log.info(f"[{url.split('/')[-2]}] Açılıyor…")
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=30_000)
+        await page.goto(url, wait_until="domcontentloaded", timeout=30_000)
     except PWTimeout:
-        log.warning(f"Sayfa yüklenemedi (timeout): {url}")
+        log.warning(f"[{url.split('/')[-2]}] Sayfa zaman aşımı.")
         return False
     except Exception as exc:
-        log.warning(f"Sayfa yükleme hatası: {exc}")
+        log.warning(f"[{url.split('/')[-2]}] Yükleme hatası: {exc}")
         return False
 
-    rand_sleep(config.PAGE_LOAD_MIN, config.PAGE_LOAD_MAX)
+    await asyncio.sleep(random.uniform(config.PAGE_LOAD_MIN, config.PAGE_LOAD_MAX))
 
     if "accounts/login" in page.url:
         log.error("Instagram giriş sayfasına yönlendirdi — oturum kapalı!")
         return False
 
-    textarea = find_comment_box(page)
+    textarea = await find_comment_box(page)
     if textarea is None:
-        log.warning("Yorum kutusu bulunamadı.")
+        log.warning(f"[{url.split('/')[-2]}] Yorum kutusu bulunamadı.")
         return False
 
-    log.info(f'Yorum yazılıyor: "{comment}"')
+    log.info(f"[{url.split('/')[-2]}] Yazılıyor: \"{comment}\"")
     try:
-        human_type(page, textarea, comment)
+        await human_type(page, textarea, comment)
     except Exception as exc:
-        log.warning(f"Yazma hatası: {exc}")
+        log.warning(f"[{url.split('/')[-2]}] Yazma hatası: {exc}")
         return False
 
-    rand_sleep(config.BEFORE_SUBMIT_MIN, config.BEFORE_SUBMIT_MAX)
+    await asyncio.sleep(random.uniform(config.BEFORE_SUBMIT_MIN, config.BEFORE_SUBMIT_MAX))
 
-    # @ etiket önerisi dropdown'ını kapat (varsa Escape ile)
-    page.keyboard.press("Escape")
-    time.sleep(0.4)
+    # Dropdown kapat
+    await page.keyboard.press("Escape")
+    await asyncio.sleep(0.4)
 
-    # Gönder
-    ok = submit_comment(page, textarea)
+    ok = await submit_comment(page, textarea)
     if not ok:
         return False
 
-    # Yorumun gerçekten gönderildiğini doğrula: textarea boşalmalı
+    # Onay: textarea boşaldı mı?
     try:
-        page.wait_for_function(
+        await page.wait_for_function(
             """() => {
                 const ta = document.querySelector(
                     "textarea[placeholder*='yorum'], textarea[placeholder*='comment'], form textarea"
@@ -293,122 +253,139 @@ def comment_on_post(page, url: str, comment: str) -> bool:
             }""",
             timeout=6_000,
         )
-        log.info("Yorum onaylandı (textarea temizlendi).")
+        log.info(f"[{url.split('/')[-2]}] Yorum onaylandı ✓")
     except PWTimeout:
-        log.warning("Textarea temizlenmedi — yorum gönderilmemiş olabilir.")
+        log.warning(f"[{url.split('/')[-2]}] Textarea temizlenmedi.")
 
     return True
 
 
-# ─── Sonsuz Döngü ────────────────────────────────────────────────────────────
+# ─── Paralel Sekme İşleyici ───────────────────────────────────────────────────
 
-def run_bot() -> None:
-    posts    = load_posts(config.POSTS_FILE)
-    tags     = load_comments(config.COMMENTS_FILE)
-    perms    = build_permutations(tags, config.TAGS_PER_COMMENT)
+async def process_post(semaphore, page, url: str, comment: str) -> bool:
+    """Mevcut sekmeyi kullanarak yorumu yapar — sekmeyi kapatmaz."""
+    async with semaphore:
+        success = False
+        for attempt in range(1, config.MAX_RETRIES + 1):
+            if attempt > 1:
+                log.info(f"[{url.split('/')[-2]}] Yeniden deneme #{attempt}")
+                await asyncio.sleep(random.uniform(config.ERROR_WAIT_MIN, config.ERROR_WAIT_MAX))
+            try:
+                success = await comment_on_post(page, url, comment)
+            except Exception as exc:
+                log.error(f"[{url.split('/')[-2]}] Hata: {exc}")
+            if success:
+                break
+        return success
 
-    stats = {"success": 0, "error": 0, "total": 0}
 
-    with sync_playwright() as pw:
+# ─── Ana Döngü ────────────────────────────────────────────────────────────────
+
+async def run_bot() -> None:
+    posts = load_posts(config.POSTS_FILE)
+    tags  = load_tags(config.COMMENTS_FILE)
+    perms = build_permutations(tags, config.TAGS_PER_COMMENT)
+
+    stats   = {"success": 0, "error": 0, "rounds": 0}
+    perm_idx = 0
+
+    # Aynı anda max kaç sekme açılacak
+    semaphore = asyncio.Semaphore(config.MAX_PARALLEL_TABS)
+
+    async with async_playwright() as pw:
         log.info(f"Chrome'a CDP ile bağlanılıyor → {config.CDP_URL}")
-        log.info("(Chrome açık değilse önce start_chrome.bat dosyasını çalıştır)")
-
         browser = None
         for attempt in range(1, config.CDP_CONNECT_RETRIES + 1):
             try:
-                browser = pw.chromium.connect_over_cdp(
+                browser = await pw.chromium.connect_over_cdp(
                     config.CDP_URL,
                     timeout=config.CDP_CONNECT_TIMEOUT_MS,
                 )
-                log.info(f"Chrome'a başarıyla bağlanıldı (deneme {attempt})")
+                log.info(f"Bağlandı (deneme {attempt})")
                 break
             except Exception as exc:
-                log.warning(f"Bağlantı denemesi {attempt}/{config.CDP_CONNECT_RETRIES} başarısız: {exc}")
+                log.warning(f"Deneme {attempt}/{config.CDP_CONNECT_RETRIES}: {exc}")
                 if attempt < config.CDP_CONNECT_RETRIES:
-                    log.info(f"{config.CDP_RETRY_WAIT_S} saniye bekleniyor…")
-                    time.sleep(config.CDP_RETRY_WAIT_S)
+                    await asyncio.sleep(config.CDP_RETRY_WAIT_S)
 
         if browser is None:
-            log.critical(
-                "Chrome'a bağlanılamadı.\n"
-                "  1. start_chrome.bat çalıştırdın mı?\n"
-                "  2. http://localhost:9222/json → JSON görmeli\n"
-                "  3. Başka Chrome penceresi açık değil mi?"
-            )
+            log.critical("Chrome'a bağlanılamadı. start_chrome.bat çalıştırdın mı?")
             sys.exit(1)
 
-        context = browser.contexts[0] if browser.contexts else browser.new_context()
-        pages   = context.pages
-        page    = pages[0] if pages else context.new_page()
+        context = browser.contexts[0] if browser.contexts else await browser.new_context()
 
-        context.add_init_script(
-            "Object.defineProperty(navigator, 'webdriver', { get: () => undefined });"
-        )
-
-        log.info(f"Bot başlatıldı. {len(posts)} post | {len(perms)} permütasyon")
+        log.info(f"Bot başlatıldı → {len(posts)} post EŞ ZAMANLI | {len(perms)} permütasyon")
+        log.info(f"Paralel sekme limiti: {config.MAX_PARALLEL_TABS}")
         log.info("Durdurmak için Ctrl+C")
-        log.info("─" * 50)
 
-        post_idx = 0
-        perm_idx = 0   # permütasyonları sırayla tüket
+        # Her post için bir kez sekme aç — tüm turlarda yeniden kullanılır
+        pages = []
+        for url in posts:
+            p = await context.new_page()
+            await p.add_init_script(
+                "Object.defineProperty(navigator, 'webdriver', { get: () => undefined });"
+            )
+            pages.append(p)
+        log.info(f"{len(pages)} sekme açıldı, tüm turlarda yeniden kullanılacak.")
+        log.info("─" * 50)
 
         try:
             while True:
-                url     = posts[post_idx % len(posts)]
-                comment = perms[perm_idx % len(perms)]
-                stats["total"] += 1
+                stats["rounds"] += 1
+                log.info(f"━━━ TUR #{stats['rounds']} — {len(posts)} post eş zamanlı başlıyor ━━━")
 
-                log.info(
-                    f"[Tur #{stats['total']}] "
-                    f"Permütasyon {perm_idx % len(perms) + 1}/{len(perms)}"
-                )
+                try:
+                    # Her post için farklı permütasyon ata
+                    tasks = []
+                    for page, url in zip(pages, posts):
+                        comment = perms[perm_idx % len(perms)]
+                        perm_idx += 1
+                        if perm_idx > 0 and perm_idx % len(perms) == 0:
+                            random.shuffle(perms)
+                            log.info("♻ Permütasyon listesi yeniden karıştırıldı.")
+                        tasks.append(
+                            process_post(semaphore, page, url, comment)
+                        )
 
-                log.info(f"Post: {url}")
+                    results = await asyncio.gather(*tasks, return_exceptions=True)
 
-                success = False
-                for attempt in range(1, config.MAX_RETRIES + 1):
-                    if attempt > 1:
-                        log.info(f"Yeniden deneme #{attempt}…")
-                        rand_sleep(config.ERROR_WAIT_MIN, config.ERROR_WAIT_MAX)
-                    try:
-                        success = comment_on_post(page, url, comment)
-                    except Exception as exc:
-                        log.error(f"Beklenmedik hata: {exc}")
-                        success = False
-                    if success:
-                        break
+                    for res in results:
+                        if isinstance(res, Exception) or res is False:
+                            stats["error"] += 1
+                        else:
+                            stats["success"] += 1
 
-                if success:
-                    stats["success"] += 1
-                    log.info(f"✓ Başarılı | Toplam: {stats['success']} başarılı / {stats['total']} deneme")
-                else:
-                    stats["error"] += 1
-                    log.warning(f"✗ Atlandı | Hata: {stats['error']} / {stats['total']}")
+                    log.info(
+                        f"Tur #{stats['rounds']} tamamlandı → "
+                        f"Başarılı: {stats['success']} | Hata: {stats['error']}"
+                    )
 
-                post_idx += 1
-                perm_idx += 1
-
-                # Tüm permütasyonlar bitince listeyi yeniden karıştır
-                if perm_idx > 0 and perm_idx % len(perms) == 0:
-                    random.shuffle(perms)
-                    log.info("♻ Tüm permütasyonlar tamamlandı, liste yeniden karıştırıldı.")
+                except Exception as exc:
+                    log.error(f"Tur #{stats['rounds']} beklenmedik hata: {exc} — devam ediliyor.")
 
                 log.info("─" * 50)
-                countdown(config.COMMENT_INTERVAL_S, "Sonraki yorum")
 
-        except KeyboardInterrupt:
-            log.info("\nBot manuel olarak durduruldu (Ctrl+C).")
+                # Geri sayım
+                for remaining in range(config.COMMENT_INTERVAL_S, 0, -1):
+                    print(f"\r  ⏳ Sonraki tur: {remaining} saniye...  ", end="", flush=True)
+                    await asyncio.sleep(1)
+                print("\r" + " " * 50 + "\r", end="", flush=True)
 
+        except (KeyboardInterrupt, asyncio.CancelledError):
+            log.info("\nBot durduruldu (Ctrl+C).")
         finally:
-            browser.close()
+            # CDP modunda disconnect — Chrome açık kalır, sadece bağlantı kesilir
+            try:
+                await browser.disconnect()
+            except Exception:
+                pass
             log.info(
-                f"Özet → Başarılı: {stats['success']} | "
-                f"Hata: {stats['error']} | "
-                f"Toplam: {stats['total']}"
+                f"Özet → Tur: {stats['rounds']} | "
+                f"Başarılı: {stats['success']} | Hata: {stats['error']}"
             )
 
 
 # ─── Giriş Noktası ───────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    run_bot()
+    asyncio.run(run_bot())

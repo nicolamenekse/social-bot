@@ -3,7 +3,7 @@ echo [1/4] Tum Chrome surecleri kapatiliyor...
 taskkill /F /IM chrome.exe >nul 2>&1
 timeout /t 3 >nul
 
-echo [2/4] Chrome baslatiliyor (ayri debug profili, port 9222)...
+echo [2/4] Chrome baslatiliyor (debug profili, port 9222)...
 start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" ^
   --remote-debugging-port=9222 ^
   --user-data-dir="C:\ChromeDebug" ^
@@ -30,8 +30,7 @@ if %errorlevel% == 0 (
 ) else (
     echo.
     echo [HATA] Port hala kapali.
-    echo Tarayicide su adresi ac:
-    echo   http://localhost:9222/json
+    echo Tarayicide su adresi ac: http://localhost:9222/json
     echo JSON gorunuyorsa hazir demektir.
 )
 echo.
