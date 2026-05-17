@@ -87,6 +87,18 @@ def load_tags(path: str) -> list[str]:
     return tags
 
 
+def post_shortcode(url: str) -> str:
+    """Instagram post URL'sinden kısa kodu çıkarır (örn. DYCMx3zsNP1)."""
+    parts = url.rstrip("/").split("/")
+    return parts[-1] if parts[-1] else parts[-2]
+
+
+def is_on_post(page, url: str) -> bool:
+    """Sekme zaten bu post sayfasında mı?"""
+    code = post_shortcode(url)
+    return code in page.url and "/p/" in page.url
+
+
 def build_permutations(tags: list[str], per_comment: int) -> list[str]:
     if per_comment > len(tags):
         per_comment = len(tags)
@@ -123,160 +135,233 @@ async def find_comment_box(page):
     return None
 
 
-async def human_type(page, locator, text: str) -> None:
+async def human_type(locator, text: str) -> None:
+    """
+    Sekme odaklı yazar — page.keyboard kullanmaz (paralel çalışma için şart).
+    """
     await locator.click()
     await asyncio.sleep(random.uniform(config.CLICK_DELAY_MIN, config.CLICK_DELAY_MAX))
     for char in text:
-        await page.keyboard.type(char)
-        await asyncio.sleep(
-            random.randint(config.TYPING_DELAY_MIN_MS, config.TYPING_DELAY_MAX_MS) / 1000
+        await locator.press(char, delay=random.randint(
+            config.TYPING_DELAY_MIN_MS,
+            config.TYPING_DELAY_MAX_MS,
+        ))
+
+
+async def is_textarea_empty(textarea) -> bool:
+    """Aynı textarea kutusunun boş olup olmadığını kontrol eder."""
+    try:
+        value = await textarea.input_value()
+        return value.strip() == ""
+    except Exception:
+        return await textarea.evaluate(
+            "el => !el.value || el.value.trim() === ''"
         )
 
 
-async def submit_comment(page, textarea_locator) -> bool:
-    # React'ın submit butonunu aktifleştirmesini bekle
+async def wait_textarea_empty(textarea, timeout_ms: int) -> bool:
+    deadline = time.monotonic() + timeout_ms / 1000
+    while time.monotonic() < deadline:
+        if await is_textarea_empty(textarea):
+            return True
+        await asyncio.sleep(0.25)
+    return False
+
+
+async def wait_submit_button_enabled(page, textarea, timeout_ms: int = 5_000) -> bool:
+    """React'ın Paylaş butonunu aktifleştirmesini bekler."""
     try:
+        handle = await textarea.element_handle()
+        if not handle:
+            return False
         await page.wait_for_function(
-            """() => {
-                const ta = document.querySelector(
-                    "textarea[placeholder*='yorum'], textarea[placeholder*='comment'], form textarea"
-                );
-                if (!ta || !ta.value) return false;
+            """(ta) => {
+                if (!ta || !ta.value || !ta.value.trim()) return false;
                 const form = ta.closest('form');
                 if (!form) return false;
                 const btn = form.querySelector('button[type="submit"]');
                 return btn && !btn.disabled;
             }""",
-            timeout=5_000,
+            arg=handle,
+            timeout=timeout_ms,
         )
-    except PWTimeout:
-        pass
-
-    # Yöntem 1: form submit butonu
-    try:
-        btn = page.locator("form:has(textarea) button[type='submit']").first
-        await btn.wait_for(state="visible", timeout=3_000)
-        await btn.click(force=True, timeout=3_000)
-        log.info("Yorum gönderildi (form submit butonu).")
         return True
-    except Exception as exc:
-        log.debug(f"Yöntem 1 başarısız: {exc}")
+    except PWTimeout:
+        return False
+    except Exception:
+        return False
 
-    # Yöntem 2: JS force click
-    try:
-        clicked = await page.evaluate("""() => {
-            const ta = document.querySelector(
-                "textarea[placeholder*='yorum'], textarea[placeholder*='comment'], form textarea"
-            );
-            if (!ta) return false;
-            const form = ta.closest('form');
-            if (!form) return false;
-            const btn = form.querySelector('button[type="submit"]') || form.querySelector('button');
-            if (!btn) return false;
-            btn.removeAttribute('disabled');
-            btn.click();
-            return true;
-        }""")
-        if clicked:
-            log.info("Yorum gönderildi (JS force click).")
+
+async def confirm_mentions(textarea, comment: str) -> None:
+    """
+    @ etiketli yorumlarda Instagram öneri kutusunu kapatır.
+    Son etiket için Enter, ardından gönderim ayrı adımda yapılır.
+    """
+    if "@" not in comment:
+        return
+    await textarea.press("Escape")
+    await asyncio.sleep(0.3)
+    # Son etiket önerisini onayla
+    await textarea.press("Enter")
+    await asyncio.sleep(0.5)
+
+
+async def try_click_submit(page, textarea) -> bool:
+    """Form içindeki aktif Paylaş/Post butonuna tıklar."""
+    selectors = [
+        "form:has(textarea) button[type='submit']:not([disabled])",
+        "form:has(textarea) button[type='submit']",
+        "button:has-text('Paylaş')",
+        "button:has-text('Post')",
+        "motion.button:has-text('Paylaş')",
+    ]
+    for sel in selectors:
+        try:
+            btn = page.locator(sel).first
+            await btn.wait_for(state="visible", timeout=2_000)
+            await btn.click(timeout=3_000)
             return True
-    except Exception as exc:
-        log.debug(f"Yöntem 2 başarısız: {exc}")
+        except Exception:
+            continue
 
-    # Yöntem 3: Escape + Enter
+    # JS ile aynı formdaki butonu bul (doğru textarea'ya bağlı)
     try:
-        await page.keyboard.press("Escape")
-        await asyncio.sleep(0.3)
-        await textarea_locator.press("Enter")
-        log.info("Yorum gönderildi (Escape+Enter).")
-        return True
-    except Exception as exc:
-        log.debug(f"Yöntem 3 başarısız: {exc}")
-
-    # Yöntem 4: Ctrl+Enter
-    try:
-        await page.keyboard.press("Control+Enter")
-        log.info("Yorum gönderildi (Ctrl+Enter).")
-        return True
-    except Exception as exc:
-        log.warning(f"Tüm yöntemler başarısız: {exc}")
+        handle = await textarea.element_handle()
+        if not handle:
+            return False
+        return await page.evaluate(
+            """(ta) => {
+                const form = ta.closest('form');
+                if (!form) return false;
+                const btn = form.querySelector('button[type="submit"]')
+                         || [...form.querySelectorAll('button')].find(
+                              b => /paylaş|post/i.test(b.textContent || '')
+                         );
+                if (!btn) return false;
+                btn.removeAttribute('disabled');
+                btn.click();
+                return true;
+            }""",
+            handle,
+        )
+    except Exception:
         return False
 
 
-async def comment_on_post(page, url: str, comment: str) -> bool:
-    log.info(f"[{url.split('/')[-2]}] Açılıyor…")
-    try:
-        await page.goto(url, wait_until="domcontentloaded", timeout=30_000)
-    except PWTimeout:
-        log.warning(f"[{url.split('/')[-2]}] Sayfa zaman aşımı.")
-        return False
-    except Exception as exc:
-        log.warning(f"[{url.split('/')[-2]}] Yükleme hatası: {exc}")
-        return False
+async def submit_comment(page, textarea, comment: str) -> bool:
+    """
+    Yorumu gönderir ve textarea boşalana kadar doğrular.
+    Başarısızsa farklı yöntemlerle tekrar dener.
+    """
+    await confirm_mentions(textarea, comment)
+    await wait_submit_button_enabled(page, textarea)
 
-    await asyncio.sleep(random.uniform(config.PAGE_LOAD_MIN, config.PAGE_LOAD_MAX))
+    methods = [
+        ("Paylaş butonu", lambda: try_click_submit(page, textarea)),
+        ("Enter", lambda: textarea.press("Enter")),
+        ("Ctrl+Enter", lambda: textarea.press("Control+Enter")),
+    ]
+
+    for attempt in range(1, config.SUBMIT_RETRY_COUNT + 1):
+        for name, action in methods:
+            try:
+                await action()
+            except Exception as exc:
+                log.debug(f"Gönderim ({name}) hatası: {exc}")
+                continue
+
+            if await wait_textarea_empty(textarea, config.SUBMIT_VERIFY_TIMEOUT_MS):
+                log.info(f"Yorum gönderildi ve onaylandı ({name}, deneme {attempt}).")
+                return True
+
+            log.debug(f"Gönderim ({name}) sonrası textarea hâlâ dolu, sonraki yöntem…")
+            await asyncio.sleep(0.4)
+
+        # @ etiket varsa ek Enter ile gönder (Instagram bazen 2. Enter ister)
+        if "@" in comment:
+            try:
+                await textarea.press("Enter")
+                if await wait_textarea_empty(textarea, 5_000):
+                    log.info(f"Yorum gönderildi (ek Enter, deneme {attempt}).")
+                    return True
+            except Exception:
+                pass
+
+        if attempt < config.SUBMIT_RETRY_COUNT:
+            log.debug(f"Gönderim tekrar deneniyor ({attempt + 1}/{config.SUBMIT_RETRY_COUNT})…")
+            await confirm_mentions(textarea, comment)
+
+    return False
+
+
+async def comment_on_post(page, url: str, comment: str, *, reload: bool = False) -> bool:
+    tag = post_shortcode(url)
+
+    if reload or not is_on_post(page, url):
+        log.info(f"[{tag}] Açılıyor…")
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=30_000)
+        except PWTimeout:
+            log.warning(f"[{tag}] Sayfa zaman aşımı.")
+            return False
+        except Exception as exc:
+            if "ERR_HTTP_RESPONSE_CODE_FAILURE" in str(exc):
+                log.debug(f"[{tag}] HTTP hata kodu, içerik kontrol ediliyor…")
+            else:
+                log.warning(f"[{tag}] Yükleme hatası: {exc}")
+                return False
+        await asyncio.sleep(random.uniform(config.PAGE_LOAD_MIN, config.PAGE_LOAD_MAX))
+    else:
+        log.info(f"[{tag}] Sayfa zaten açık — yenileme yok.")
+        await asyncio.sleep(random.uniform(config.RELOAD_SKIP_WAIT_MIN, config.RELOAD_SKIP_WAIT_MAX))
 
     if "accounts/login" in page.url:
-        log.error("Instagram giriş sayfasına yönlendirdi — oturum kapalı!")
+        log.error(f"[{tag}] Instagram giriş sayfasına yönlendirdi — oturum kapalı!")
         return False
 
     textarea = await find_comment_box(page)
     if textarea is None:
-        log.warning(f"[{url.split('/')[-2]}] Yorum kutusu bulunamadı.")
+        log.warning(f"[{tag}] Yorum kutusu bulunamadı.")
         return False
 
-    log.info(f"[{url.split('/')[-2]}] Yazılıyor: \"{comment}\"")
+    log.info(f"[{tag}] Yazılıyor: \"{comment}\"")
     try:
-        await human_type(page, textarea, comment)
+        await human_type(textarea, comment)
     except Exception as exc:
-        log.warning(f"[{url.split('/')[-2]}] Yazma hatası: {exc}")
+        log.warning(f"[{tag}] Yazma hatası: {exc}")
         return False
 
     await asyncio.sleep(random.uniform(config.BEFORE_SUBMIT_MIN, config.BEFORE_SUBMIT_MAX))
 
-    # Dropdown kapat
-    await page.keyboard.press("Escape")
-    await asyncio.sleep(0.4)
-
-    ok = await submit_comment(page, textarea)
+    ok = await submit_comment(page, textarea, comment)
     if not ok:
+        log.warning(f"[{tag}] Yorum gönderilemedi — textarea temizlenmedi.")
         return False
 
-    # Onay: textarea boşaldı mı?
-    try:
-        await page.wait_for_function(
-            """() => {
-                const ta = document.querySelector(
-                    "textarea[placeholder*='yorum'], textarea[placeholder*='comment'], form textarea"
-                );
-                return !ta || ta.value === '';
-            }""",
-            timeout=6_000,
-        )
-        log.info(f"[{url.split('/')[-2]}] Yorum onaylandı ✓")
-    except PWTimeout:
-        log.warning(f"[{url.split('/')[-2]}] Textarea temizlenmedi.")
-
+    log.info(f"[{tag}] Yorum onaylandı ✓")
     return True
 
 
 # ─── Paralel Sekme İşleyici ───────────────────────────────────────────────────
 
-async def process_post(semaphore, page, url: str, comment: str) -> bool:
-    """Mevcut sekmeyi kullanarak yorumu yapar — sekmeyi kapatmaz."""
-    async with semaphore:
-        success = False
-        for attempt in range(1, config.MAX_RETRIES + 1):
-            if attempt > 1:
-                log.info(f"[{url.split('/')[-2]}] Yeniden deneme #{attempt}")
-                await asyncio.sleep(random.uniform(config.ERROR_WAIT_MIN, config.ERROR_WAIT_MAX))
-            try:
-                success = await comment_on_post(page, url, comment)
-            except Exception as exc:
-                log.error(f"[{url.split('/')[-2]}] Hata: {exc}")
-            if success:
-                break
-        return success
+async def process_post(page, url: str, comment: str) -> bool:
+    """Kendi sekmesinde yorum yapar — diğer sekmelerle paralel çalışır."""
+    tag = url.split("/")[-2]
+    success = False
+    for attempt in range(1, config.MAX_RETRIES + 1):
+        if attempt > 1:
+            log.info(f"[{tag}] Yeniden deneme #{attempt}")
+            await asyncio.sleep(random.uniform(config.ERROR_WAIT_MIN, config.ERROR_WAIT_MAX))
+        try:
+            # İlk denemede sayfa açıksa yenileme yok; hata olursa yeniden yükle
+            success = await comment_on_post(
+                page, url, comment, reload=(attempt > 1)
+            )
+        except Exception as exc:
+            log.error(f"[{tag}] Hata: {exc}")
+        if success:
+            break
+    return success
 
 
 # ─── Ana Döngü ────────────────────────────────────────────────────────────────
@@ -286,11 +371,8 @@ async def run_bot() -> None:
     tags  = load_tags(config.COMMENTS_FILE)
     perms = build_permutations(tags, config.TAGS_PER_COMMENT)
 
-    stats   = {"success": 0, "error": 0, "rounds": 0}
+    stats    = {"success": 0, "error": 0, "rounds": 0}
     perm_idx = 0
-
-    # Aynı anda max kaç sekme açılacak
-    semaphore = asyncio.Semaphore(config.MAX_PARALLEL_TABS)
 
     async with async_playwright() as pw:
         log.info(f"Chrome'a CDP ile bağlanılıyor → {config.CDP_URL}")
@@ -314,8 +396,7 @@ async def run_bot() -> None:
 
         context = browser.contexts[0] if browser.contexts else await browser.new_context()
 
-        log.info(f"Bot başlatıldı → {len(posts)} post EŞ ZAMANLI | {len(perms)} permütasyon")
-        log.info(f"Paralel sekme limiti: {config.MAX_PARALLEL_TABS}")
+        log.info(f"Bot başlatıldı → {len(posts)} post GERÇEK EŞ ZAMANLI | {len(perms)} permütasyon")
         log.info("Durdurmak için Ctrl+C")
 
         # Her post için bir kez sekme aç — tüm turlarda yeniden kullanılır
@@ -335,18 +416,23 @@ async def run_bot() -> None:
                 log.info(f"━━━ TUR #{stats['rounds']} — {len(posts)} post eş zamanlı başlıyor ━━━")
 
                 try:
-                    # Her post için farklı permütasyon ata
-                    tasks = []
-                    for page, url in zip(pages, posts):
-                        comment = perms[perm_idx % len(perms)]
+                    round_comments = []
+                    for _ in posts:
+                        round_comments.append(perms[perm_idx % len(perms)])
                         perm_idx += 1
-                        if perm_idx > 0 and perm_idx % len(perms) == 0:
-                            random.shuffle(perms)
-                            log.info("♻ Permütasyon listesi yeniden karıştırıldı.")
-                        tasks.append(
-                            process_post(semaphore, page, url, comment)
-                        )
+                    if perm_idx > 0 and perm_idx % len(perms) == 0:
+                        random.shuffle(perms)
+                        log.info("♻ Permütasyon listesi yeniden karıştırıldı.")
 
+                    # Tüm postlar aynı anda başlar (asyncio.gather)
+                    tasks = [
+                        asyncio.create_task(
+                            process_post(page, url, comment),
+                            name=f"post-{url.split('/')[-2]}",
+                        )
+                        for page, url, comment in zip(pages, posts, round_comments)
+                    ]
+                    log.info(f"→ {len(tasks)} sekme aynı anda çalışıyor…")
                     results = await asyncio.gather(*tasks, return_exceptions=True)
 
                     for res in results:
@@ -374,7 +460,6 @@ async def run_bot() -> None:
         except (KeyboardInterrupt, asyncio.CancelledError):
             log.info("\nBot durduruldu (Ctrl+C).")
         finally:
-            # CDP modunda disconnect — Chrome açık kalır, sadece bağlantı kesilir
             try:
                 await browser.disconnect()
             except Exception:

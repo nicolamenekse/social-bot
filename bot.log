@@ -699,3 +699,114 @@ Call log:
 2026-05-09 15:04:01 [INFO] 
 Bot durduruldu (Ctrl+C).
 2026-05-09 15:04:01 [INFO] Özet → Tur: 2 | Başarılı: 4 | Hata: 0
+2026-05-09 18:40:15 [INFO] 2 post URL'si yüklendi.
+2026-05-09 18:40:15 [INFO] 2 etiket yüklendi.
+2026-05-09 18:40:15 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-09 18:40:22 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-09 18:40:22 [INFO] Bağlandı (deneme 1)
+2026-05-09 18:40:22 [INFO] Bot başlatıldı → 2 post EŞ ZAMANLI | 2 permütasyon
+2026-05-09 18:40:22 [INFO] Paralel sekme limiti: 5
+2026-05-09 18:40:22 [INFO] Durdurmak için Ctrl+C
+2026-05-09 18:40:22 [INFO] 2 sekme açıldı, tüm turlarda yeniden kullanılacak.
+2026-05-09 18:40:22 [INFO] ──────────────────────────────────────────────────
+2026-05-09 18:40:22 [INFO] ━━━ TUR #1 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 18:40:22 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 18:40:22 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 18:40:22 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 18:40:25 [INFO] 
+Bot durduruldu (Ctrl+C).
+2026-05-09 18:40:25 [INFO] Özet → Tur: 1 | Başarılı: 0 | Hata: 0
+2026-05-09 19:42:13 [INFO] 2 post URL'si yüklendi.
+2026-05-09 19:42:13 [INFO] 2 etiket yüklendi.
+2026-05-09 19:42:13 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-09 19:42:13 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-09 19:42:14 [INFO] Bağlandı (deneme 1)
+2026-05-09 19:42:14 [INFO] Bot başlatıldı → 2 post EŞ ZAMANLI | 2 permütasyon
+2026-05-09 19:42:14 [INFO] Paralel sekme limiti: 5
+2026-05-09 19:42:14 [INFO] Durdurmak için Ctrl+C
+2026-05-09 19:42:14 [INFO] 2 sekme açıldı, tüm turlarda yeniden kullanılacak.
+2026-05-09 19:42:14 [INFO] ──────────────────────────────────────────────────
+2026-05-09 19:42:14 [INFO] ━━━ TUR #1 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 19:42:14 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 19:42:14 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 19:42:14 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 19:42:25 [INFO] [DYCMx3zsNP1] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 19:42:28 [INFO] [DXcSeSyjGMK] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 19:42:44 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 19:42:44 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 19:42:45 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 19:42:45 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 19:42:46 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 19:42:46 [INFO] [DYCMx3zsNP1] Yorum onaylandı ✓
+2026-05-09 19:42:46 [INFO] Tur #1 tamamlandı → Başarılı: 2 | Hata: 0
+2026-05-09 19:42:46 [INFO] ──────────────────────────────────────────────────
+2026-05-09 19:42:56 [INFO] ━━━ TUR #2 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 19:42:56 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 19:42:56 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 19:42:56 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 19:43:08 [INFO] [DYCMx3zsNP1] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 19:43:09 [INFO] [DXcSeSyjGMK] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 19:43:26 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 19:43:26 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 19:43:27 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 19:43:27 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 19:43:27 [INFO] [DYCMx3zsNP1] Yorum onaylandı ✓
+2026-05-09 19:43:28 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 19:43:28 [INFO] Tur #2 tamamlandı → Başarılı: 4 | Hata: 0
+2026-05-09 19:43:28 [INFO] ──────────────────────────────────────────────────
+2026-05-09 19:43:38 [INFO] ━━━ TUR #3 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 19:43:38 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 19:43:38 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 19:43:38 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 19:43:44 [INFO] 
+Bot durduruldu (Ctrl+C).
+2026-05-09 19:43:44 [INFO] Özet → Tur: 3 | Başarılı: 4 | Hata: 0
+2026-05-09 19:45:38 [INFO] 2 post URL'si yüklendi.
+2026-05-09 19:45:38 [INFO] 2 etiket yüklendi.
+2026-05-09 19:45:38 [INFO] Permütasyon üretildi: 2 etiket × 2'li gruplar = 2 farklı yorum
+2026-05-09 19:45:38 [INFO] Chrome'a CDP ile bağlanılıyor → http://localhost:9222
+2026-05-09 19:45:38 [INFO] Bağlandı (deneme 1)
+2026-05-09 19:45:38 [INFO] Bot başlatıldı → 2 post EŞ ZAMANLI | 2 permütasyon
+2026-05-09 19:45:38 [INFO] Paralel sekme limiti: 5
+2026-05-09 19:45:38 [INFO] Durdurmak için Ctrl+C
+2026-05-09 19:45:39 [INFO] 2 sekme açıldı, tüm turlarda yeniden kullanılacak.
+2026-05-09 19:45:39 [INFO] ──────────────────────────────────────────────────
+2026-05-09 19:45:39 [INFO] ━━━ TUR #1 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 19:45:39 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 19:45:39 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 19:45:39 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 19:45:50 [INFO] [DYCMx3zsNP1] Yazılıyor: "@kun_feyekun1111  @tempsmemont "
+2026-05-09 19:45:51 [INFO] [DXcSeSyjGMK] Yazılıyor: "@tempsmemont  @kun_feyekun1111 "
+2026-05-09 19:46:08 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 19:46:09 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 19:46:09 [DEBUG] Yöntem 1 başarısız: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("form:has(textarea) button[type='submit']").first to be visible
+
+2026-05-09 19:46:09 [INFO] Yorum gönderildi (Escape+Enter).
+2026-05-09 19:46:10 [INFO] [DXcSeSyjGMK] Yorum onaylandı ✓
+2026-05-09 19:46:15 [WARNING] [DYCMx3zsNP1] Textarea temizlenmedi.
+2026-05-09 19:46:15 [INFO] Tur #1 tamamlandı → Başarılı: 2 | Hata: 0
+2026-05-09 19:46:15 [INFO] ──────────────────────────────────────────────────
+2026-05-09 19:46:25 [INFO] ━━━ TUR #2 — 2 post eş zamanlı başlıyor ━━━
+2026-05-09 19:46:25 [INFO] ♻ Permütasyon listesi yeniden karıştırıldı.
+2026-05-09 19:46:25 [INFO] [DYCMx3zsNP1] Açılıyor…
+2026-05-09 19:46:25 [INFO] [DXcSeSyjGMK] Açılıyor…
+2026-05-09 19:46:28 [INFO] 
+Bot durduruldu (Ctrl+C).
+2026-05-09 19:46:28 [INFO] Özet → Tur: 2 | Başarılı: 2 | Hata: 0

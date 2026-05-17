@@ -1,4 +1,4 @@
-@echo off
+ööçççççççççççç@echo off
 echo [1/4] Tum Chrome surecleri kapatiliyor...
 taskkill /F /IM chrome.exe >nul 2>&1
 timeout /t 3 >nul

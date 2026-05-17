@@ -13,9 +13,13 @@ COMMENTS_FILE = "comments.json"  # Yorum havuzu
 LOG_FILE      = "bot.log"        # Log dosyası
 
 # ─── Zamanlama Ayarları (saniye) ──────────────────────────────────────────────
-# Sayfa yüklenmesi bekle
+# Sayfa yüklenmesi bekle (ilk açılış veya yenileme)
 PAGE_LOAD_MIN = 4
 PAGE_LOAD_MAX = 8
+
+# Sayfa zaten açıksa yenilemeden önce kısa bekleme
+RELOAD_SKIP_WAIT_MIN = 1.0
+RELOAD_SKIP_WAIT_MAX = 2.5
 
 # Yorum kutusuna tıklama sonrası bekle
 CLICK_DELAY_MIN = 1.0
@@ -29,6 +33,11 @@ TYPING_DELAY_MAX_MS = 220
 BEFORE_SUBMIT_MIN = 1.5
 BEFORE_SUBMIT_MAX = 3.5
 
+# Yorum gönderildikten sonra textarea'nın boşalması için max bekleme (ms)
+SUBMIT_VERIFY_TIMEOUT_MS = 12_000
+# Gönderim başarısızsa tekrar deneme sayısı
+SUBMIT_RETRY_COUNT       = 3
+
 # Yorum gönderdikten sonra sonraki posta geçmeden önce bekle
 AFTER_COMMENT_MIN = 8
 AFTER_COMMENT_MAX = 20
@@ -40,7 +49,7 @@ ERROR_WAIT_MAX = 15
 # ─── Bot Davranışı ────────────────────────────────────────────────────────────
 MAX_RETRIES          = 2   # Bir post için max deneme sayısı
 COMMENT_INTERVAL_S   = 10  # Turlar arası bekleme süresi (saniye)
-MAX_PARALLEL_TABS    = 5   # Aynı anda açılacak max sekme sayısı
+# Her post kendi sekmesinde eş zamanlı çalışır (posts.txt satır sayısı kadar sekme)
 
 # ─── Etiket Permütasyon Ayarları ─────────────────────────────────────────────
 # comments.json içindeki etiketlerden kaçlı gruplar oluşturulsun?
